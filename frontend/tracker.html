@@ -1,0 +1,70 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mind Matters | Mood Tracker</title>
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">Mind Matters <span>🌿</span></a>
+
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="articles.html">Articles</a>
+        <a class="active" href="tracker.html">Mood Tracker</a>
+        <a href="selfcare.html">Self-Care</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="auth-nav">
+        <a href="login.html">Log In</a>
+        <a class="btn btn-primary" href="register.html">Create Account</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="container tracker-layout">
+      <div>
+        <h1 class="page-title">Mood Tracker 😊</h1>
+        <p class="section-sub">Complete this mood QnA check-in and save your result.</p>
+
+        <form id="moodForm" class="surface-card tracker-form">
+          <p id="currentDateTime" class="section-sub"></p>
+          <div id="questionnaire" class="questionnaire"></div>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="submit" id="saveMoodBtn">Save Entry</button>
+            <button class="btn btn-pill" type="button" id="cancelEditBtn" hidden>Cancel Edit</button>
+          </div>
+          <p id="trackerStatus" class="section-sub" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div>
+        <h2 class="tracker-head">Recent Entries 📝</h2>
+        <div class="hero-actions">
+          <button class="btn btn-pill" id="clearEntriesBtn" type="button">Clear All</button>
+        </div>
+        <div class="card-list" id="recentEntries">
+          <article class="surface-card card small">
+            <h3>No entries yet</h3>
+            <p>Saved mood logs will appear here.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Group Name Placeholder | Mind Matters Prototype</p>
+    </div>
+  </footer>
+</body>
+</html>
