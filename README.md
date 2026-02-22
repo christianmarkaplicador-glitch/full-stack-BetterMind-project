@@ -1,7 +1,43 @@
-# Mind Matters: An Educational Hub for Mental Health Awareness
+ï»¿# Mind Matters: An Educational Hub for Mental Health Awareness
 
 ## Overview
 Mind Matters is a full-stack educational web application focused on mental health awareness, emotional well-being, and self-care education. The platform is informational and educational only and does not provide medical diagnosis or therapy.
+
+**Prepared by**
+- APLICADOR, CHRISTIAN MARK
+
+## Documentation
+**Group Name**
+- Group 7 Mind Matters
+
+**Topic**
+- MIND MATTERS: AN EDUCATIONAL HUB FOR MENTAL HEALTH AWARENESS.
+
+**Leader**
+- GALAPON, REIN PAULEEN P.
+
+**Members**
+- ESCARIO, CRISTAL JOY
+- DUMAGAY, GINEVA
+- FRONDA, BARBARA CHRISTINE
+- ABESAMIS, JAYSON
+- FAVIS, JOHN DANIEL
+- BAUTISTA, KC
+- APLICADOR, CHRISTIAN MARK
+- MALLARI, JOASH MICHAEL L
+
+## Run Steps
+1. Install Node.js (LTS).
+2. Open terminal in the project root (`Copilot` folder).
+3. Install dependencies: `npm install`
+4. Start the server: `npm start`
+5. Open `http://localhost:3000`
+6. Register an account, then log in to access protected pages.
+
+## Security Notes
+- Do not commit real secrets (JWT secret, API keys, passwords) into source code.
+- Use environment variables for secrets (for example: `JWT_SECRET`).
+- Keep local database files out of git (`*.db` is ignored).
 
 ## Week 2 Deliverables (System Design + UI/UX Planning)
 
@@ -92,7 +128,7 @@ User ? Frontend UI ? API Gateway (REST) ? Controllers ? Models ? Database ? API 
 **MoodLogs**
 - id (PK)
 - user_id (FK ? Users.id)
-- mood_level (1–5)
+- mood_level (1â€“5)
 - mood_label
 - notes (optional)
 - created_at
@@ -116,10 +152,10 @@ User ? Frontend UI ? API Gateway (REST) ? Controllers ? Models ? Database ? API 
 - updated_at
 
 **Relationships Summary**
-- Users 1–N MoodLogs
-- Users 1–N JournalEntries
-- Users (admin) 1–N Articles
-- Users (admin) 1–N SelfCareTips
+- Users 1â€“N MoodLogs
+- Users 1â€“N JournalEntries
+- Users (admin) 1â€“N Articles
+- Users (admin) 1â€“N SelfCareTips
 
 ### 4. Features Requiring CRUD Operations
 **CRUD Required**
@@ -216,3 +252,5 @@ User ? Frontend UI ? API Gateway (REST) ? Controllers ? Models ? Database ? API 
 
 ## Disclaimer
 This platform is for educational purposes only and does not provide medical advice, diagnosis, or treatment.
+
+

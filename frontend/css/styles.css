@@ -16,6 +16,7 @@ body {
   color: var(--text);
   background: var(--bg);
   line-height: 1.45;
+  animation: pageFade 420ms ease-out both;
 }
 
 .container {
@@ -61,6 +62,33 @@ body {
   padding: 0.55rem 0.95rem;
   border-radius: 999px;
   font-size: 0.92rem;
+  position: relative;
+  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.25rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 180ms ease;
+}
+
+.main-nav a:hover {
+  color: #2d546d;
+  transform: translateY(-1px);
+}
+
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after,
+.main-nav a.active::after {
+  transform: scaleX(1);
 }
 
 .main-nav a.active {
@@ -78,6 +106,12 @@ body {
   text-decoration: none;
   color: #1f4158;
   font-weight: 700;
+  transition: color 180ms ease;
+}
+
+.auth-nav > a:hover,
+.auth-nav > a:focus-visible {
+  color: var(--green);
 }
 
 .auth-welcome {
@@ -96,6 +130,14 @@ body {
   align-items: center;
   justify-content: center;
   box-shadow: var(--shadow);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 20px rgba(21, 37, 51, 0.12);
+  filter: saturate(1.05);
 }
 
 .btn-primary {
@@ -198,6 +240,8 @@ body {
   border-radius: 1.25rem;
   overflow: hidden;
   box-shadow: var(--shadow);
+  animation: fadeUp 500ms ease-out both;
+  animation-delay: 140ms;
 }
 
 .hero-photo,
@@ -213,6 +257,13 @@ body {
   border-radius: 1.15rem;
   box-shadow: var(--shadow);
   border: 1px solid #e9eced;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.surface-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 24px rgba(21, 37, 51, 0.12);
+  border-color: #d8e0e5;
 }
 
 .feature-grid {
@@ -224,6 +275,7 @@ body {
 
 .feature-card {
   padding: 1.35rem;
+  animation: fadeUp 460ms ease both;
 }
 
 .feature-card h3 {
@@ -250,6 +302,8 @@ body {
 .welcome-card {
   margin-top: 2.1rem;
   padding: 1.75rem;
+  animation: fadeUp 540ms ease both;
+  animation-delay: 220ms;
 }
 
 .welcome-card h2 {
@@ -270,6 +324,7 @@ body {
 
 .article-card {
   overflow: hidden;
+  animation: fadeUp 480ms ease both;
 }
 
 .article-card h3,
@@ -295,6 +350,15 @@ body {
 
 .article-image-wrap {
   position: relative;
+  overflow: hidden;
+}
+
+.article-image {
+  transition: transform 380ms ease;
+}
+
+.article-card:hover .article-image {
+  transform: scale(1.04);
 }
 
 .article-badge {
@@ -318,6 +382,7 @@ body {
 
 .selfcare-card {
   padding: 1.2rem;
+  animation: fadeUp 480ms ease both;
 }
 
 .selfcare-card h3 {
@@ -364,6 +429,8 @@ body {
   padding: 1.9rem 1.2rem;
   border-radius: 1rem;
   background: linear-gradient(100deg, #2fa296, #eba561);
+  animation: fadeUp 520ms ease both;
+  animation-delay: 180ms;
 }
 
 .support-banner h2 {
@@ -382,6 +449,7 @@ body {
 
 .about-card {
   padding: 1.4rem;
+  animation: fadeUp 480ms ease both;
 }
 
 .about-card p {
@@ -418,6 +486,8 @@ body {
   padding: 1.2rem;
   color: #163951;
   background: linear-gradient(90deg, #ecc968, #eea062);
+  animation: fadeUp 520ms ease both;
+  animation-delay: 160ms;
 }
 
 .feedback-banner h3 {
@@ -433,6 +503,7 @@ body {
 
 .tracker-form {
   padding: 1.2rem;
+  animation: fadeUp 480ms ease both;
 }
 
 .tracker-head {
@@ -477,6 +548,7 @@ body {
 
 .card.small {
   padding: 1rem;
+  animation: fadeUp 420ms ease both;
 }
 
 .entry-meta {
@@ -534,6 +606,7 @@ body {
   padding: 1.3rem 1.35rem;
   text-align: left;
   display: block;
+  animation: fadeUp 500ms ease both;
 }
 
 .auth-form-card > label:not(.check-inline) {
@@ -630,6 +703,71 @@ body {
   text-align: center;
   font-weight: 700;
   padding: 1.2rem 0;
+}
+
+.hero-grid > :first-child {
+  animation: fadeUp 460ms ease-out both;
+}
+
+.feature-grid .feature-card:nth-child(1),
+.article-grid .article-card:nth-child(1),
+.selfcare-grid .selfcare-card:nth-child(1) {
+  animation-delay: 60ms;
+}
+
+.feature-grid .feature-card:nth-child(2),
+.article-grid .article-card:nth-child(2),
+.selfcare-grid .selfcare-card:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.feature-grid .feature-card:nth-child(3),
+.article-grid .article-card:nth-child(3),
+.selfcare-grid .selfcare-card:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.article-grid .article-card:nth-child(4),
+.selfcare-grid .selfcare-card:nth-child(4) {
+  animation-delay: 240ms;
+}
+
+.article-grid .article-card:nth-child(5) {
+  animation-delay: 300ms;
+}
+
+.article-grid .article-card:nth-child(6) {
+  animation-delay: 360ms;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
 @media (max-width: 1020px) {
